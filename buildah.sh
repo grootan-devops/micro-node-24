@@ -3,19 +3,19 @@
 set -euo pipefail
 
 # renovate: datasource=github-tags depName=nodejs/node extractVersion=^v(?<version>24\.\d+\.\d+)$
-NODE_VERSION="24.18.0"
+NODE_VERSION="24.23.0"
 # renovate: datasource=npm depName=npm
-NPM_VERSION="12.0.2"
+NPM_VERSION="12.2.3"
 # renovate: datasource=npm depName=yarn
 YARN_VERSION="1.22.22"
 # renovate: datasource=npm depName=brace-expansion
-BRACE_EXPANSION_VERSION="5.0.12"
+BRACE_EXPANSION_VERSION="5.1.2"
 # renovate: datasource=npm depName=ip-address
-IP_ADDRESS_VERSION="10.7.2"
+IP_ADDRESS_VERSION="10.7.7"
 # renovate: datasource=npm depName=tar
-TAR_VERSION="7.5.22"
+TAR_VERSION="8.1.0"
 # renovate: datasource=npm depName=undici
-UNDICI_VERSION="6.28.0"
+UNDICI_VERSION="8.14.0"
 NODE_BASE="/usr/local"
 NODE_HOME="/usr/local/node"
 NODE_PACKAGE_FILE_NAME="node_src.tar.gz"
