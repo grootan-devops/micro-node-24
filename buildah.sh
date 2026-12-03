@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-# renovate: datasource=github-tags depName=nodejs/node extractVersion=^v?(?<version>.+)$
+# renovate: datasource=github-tags depName=nodejs/node extractVersion=^v(?<version>24\.\d+\.\d+)$
 NODE_VERSION="24.18.0"
 # renovate: datasource=npm depName=npm
 NPM_VERSION="12.0.2"
