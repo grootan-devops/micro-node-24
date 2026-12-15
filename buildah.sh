@@ -10,6 +10,9 @@ NPM_VERSION="12.2.3"
 YARN_VERSION="1.22.22"
 # renovate: datasource=npm depName=brace-expansion
 BRACE_EXPANSION_VERSION="5.1.4"
+# glob bundled in the npm CLI. npm 12.2.3 declares glob ^13.0.6, so it stays on 13.x;
+# no renovate annotation, which would propose majors npm does not support.
+GLOB_VERSION="13.0.7"
 # renovate: datasource=npm depName=ip-address
 IP_ADDRESS_VERSION="10.7.7"
 # renovate: datasource=npm depName=tar
@@ -20,12 +23,13 @@ NODE_BASE="/usr/local"
 NODE_HOME="/usr/local/node"
 NODE_PACKAGE_FILE_NAME="node_src.tar.gz"
 
-for variable in NODE_VERSION NPM_VERSION YARN_VERSION BRACE_EXPANSION_VERSION IP_ADDRESS_VERSION TAR_VERSION UNDICI_VERSION NODE_BASE NODE_HOME; do
+for variable in NODE_VERSION NPM_VERSION YARN_VERSION BRACE_EXPANSION_VERSION GLOB_VERSION IP_ADDRESS_VERSION TAR_VERSION UNDICI_VERSION NODE_BASE NODE_HOME; do
   buildah config --env "${variable}=${!variable}" "${BASE_CONTAINER}"
 done
 buildah config --env "NPM_VERSION=${NPM_VERSION}" "${BASE_CONTAINER}"
 buildah config --env "YARN_VERSION=${YARN_VERSION}" "${BASE_CONTAINER}"
 buildah config --env "BRACE_EXPANSION_VERSION=${BRACE_EXPANSION_VERSION}" "${BASE_CONTAINER}"
+buildah config --env "GLOB_VERSION=${GLOB_VERSION}" "${BASE_CONTAINER}"
 buildah config --env "IP_ADDRESS_VERSION=${IP_ADDRESS_VERSION}" "${BASE_CONTAINER}"
 buildah config --env "TAR_VERSION=${TAR_VERSION}" "${BASE_CONTAINER}"
 buildah config --env "UNDICI_VERSION=${UNDICI_VERSION}" "${BASE_CONTAINER}"
@@ -46,6 +50,7 @@ run_in_container_mount "
   npm install -g npm@\${NPM_VERSION} yarn@\${YARN_VERSION} tar@\${TAR_VERSION} minimatch@latest picomatch@latest
   for package_spec in \
     brace-expansion@\${BRACE_EXPANSION_VERSION} \
+    glob@\${GLOB_VERSION} \
     ip-address@\${IP_ADDRESS_VERSION} \
     tar@\${TAR_VERSION} \
     undici@\${UNDICI_VERSION}; do

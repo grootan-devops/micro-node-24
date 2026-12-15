@@ -1,12 +1,12 @@
 image:
-  - id: "CVE-2026-19534"
-    reason: "undici 6.28.0 vendored by the npm CLI (patched in 6.28.1). The DoS needs a WebSocket server to answer with an unrequested subprotocol; npm only makes HTTPS requests to the configured registry and never opens WebSockets, and applications use Node.js's built-in undici, not this copy. Accepted until the bundled npm ships undici >= 6.28.1."
-  - id: "CVE-2026-85024"
-    reason: "undici 6.28.0 vendored by the npm CLI (patched in 6.28.1). The DoS is in WebSocket permessage-deflate decompression; npm never opens WebSockets, and applications use Node.js's built-in undici, not this copy. Accepted until the bundled npm ships undici >= 6.28.1."
-  - id: "CVE-2026-18540"
-    reason: "undici 6.28.0 vendored by the npm CLI (patched in 6.28.1). Response splitting through undici's retry interceptor needs attacker-controlled response headers; this copy only serves npm's own requests to the trusted, configured registry, and applications do not load it. Accepted until the bundled npm ships undici >= 6.28.1."
-  - id: "CVE-2026-104844"
-    reason: "postcss-selector-parser 7.1.4 vendored by the npm CLI (patched in 7.1.6), used only by the `npm query` command. The DoS needs a crafted selector passed to `npm query`, which no build step or running container does, and application code never loads this copy. Accepted until the bundled npm ships postcss-selector-parser >= 7.1.6."
+  - id: "CVE-2026-137196"
+    reason: "glob 13.x vendored by the npm CLI (patched in 14.0.6; npm 12.2.3 declares glob ^13.0.6). The DoS needs attacker-controlled ignore patterns; npm only uses its own fixed patterns, no build step passes untrusted ones, and applications do not load this copy. Accepted until the bundled npm ships glob >= 14.0.6."
+  - id: "CVE-2026-144291"
+    reason: "glob 13.x vendored by the npm CLI (patched in 14.0.6; npm 12.2.3 declares glob ^13.0.6). Needs an absolute ignore rule combined with a brace-containing root/cwd path; npm's own globs do not use that combination, and applications do not load this copy. Accepted until the bundled npm ships glob >= 14.0.6."
+  - id: "CVE-2026-118764"
+    reason: "minimatch 10.x vendored by the npm CLI (patched in 11.0.1; npm 12.2.3 declares minimatch ^10.2.5). The DoS needs a crafted **/.. pattern; npm only matches its own and package-author patterns at install time, no running container does, and applications do not load this copy. Accepted until the bundled npm ships minimatch >= 11.0.1."
+  - id: "CVE-2026-140006"
+    reason: "minimatch 10.x vendored by the npm CLI (patched in 11.0.8; npm 12.2.3 declares minimatch ^10.2.5). Affects minimatch.escape() on caller-supplied literals; npm does not escape untrusted input with it, and applications do not load this copy. Accepted until the bundled npm ships minimatch >= 11.0.8."
 iac:
   chart: []
   terraform: []
