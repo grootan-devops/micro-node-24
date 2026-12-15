@@ -7,6 +7,17 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-15
+
+### Fixed
+
+- npm could not install packages (`npm ci` failed in consumer image builds): 1.3.0 replaced the npm CLI's vendored `tar` and `undici` with majors npm 12.2.3 does not support (`tar` 8.1.8, `undici` 8.14.1). They are back on `tar` 7.5.24 and `undici` 6.29.1, and the Renovate annotations for `tar`, `undici` and `glob` only accept the major npm declares.
+- The smoke test packs and installs a package with npm, so a broken npm fails the image build.
+
+### Security
+
+- `undici` 6.29.1 still fixes all eight `undici` CVEs. The 22 `tar` CVEs fixed only in `tar` 8.x are waived with reasons in `ignored-cves.yml` until npm supports `tar` 8.
+
 ## [1.3.0] - 2026-12-15
 
 ### Changed

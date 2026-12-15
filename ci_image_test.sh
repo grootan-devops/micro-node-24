@@ -33,3 +33,14 @@ npx --version >/dev/null
 [[ "$(yarn --version)" == "${yarn_version}" ]] || fail "unexpected Yarn version, want ${yarn_version}"
 [[ "$(yarnpkg --version)" == "${yarn_version}" ]] || fail "unexpected yarnpkg version, want ${yarn_version}"
 node -e 'if (process.getuid() !== 10001) process.exit(1);'
+
+# npm must still pack and install packages: its vendored tar, undici and glob are replaced
+# in buildah.sh, and a version npm does not support breaks `npm ci` in consumer builds.
+npm_test_dir="$(mktemp -d)"
+mkdir -p "${npm_test_dir}/pkg" "${npm_test_dir}/app"
+printf '%s\n' '{"name":"image-smoke-pkg","version":"1.0.0","main":"index.js"}' >"${npm_test_dir}/pkg/package.json"
+printf '%s\n' 'module.exports = 42;' >"${npm_test_dir}/pkg/index.js"
+export NPM_CONFIG_CACHE="${npm_test_dir}/cache" NPM_CONFIG_UPDATE_NOTIFIER=false
+(cd "${npm_test_dir}/pkg" && npm pack --silent --pack-destination "${npm_test_dir}/app" >/dev/null) || fail "npm pack failed"
+(cd "${npm_test_dir}/app" && npm init -y >/dev/null && npm install --offline --no-audit --no-fund ./image-smoke-pkg-1.0.0.tgz >/dev/null) || fail "npm install failed"
+[[ "$(cd "${npm_test_dir}/app" && node -p 'require("image-smoke-pkg")')" == "42" ]] || fail "a package installed by npm does not load"
