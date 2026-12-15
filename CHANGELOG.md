@@ -7,6 +7,25 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-15
+
+### Changed
+
+- Updated [`brace-expansion`](https://github.com/juliangruber/brace-expansion) from [`5.0.12` to `5.1.4`](https://app.renovatebot.com/package-diff?name=brace-expansion&from=5.0.12&to=5.1.4)
+- Updated [`grootan-devops/micro-root`](https://github.com/grootan-devops/micro-root) from [`1.0.0` to `1.2.3`](https://github.com/grootan-devops/micro-root/releases/tag/1.2.3)
+- Updated [`ip-address`](https://github.com/beaugunderson/ip-address) from [`10.7.2` to `10.7.7`](https://app.renovatebot.com/package-diff?name=ip-address&from=10.7.2&to=10.7.7)
+- Updated [`nodejs/node`](https://github.com/nodejs/node) from [`24.18.0` to `24.24.0`](https://github.com/nodejs/node/releases/tag/24.24.0)
+- Updated [`npm`](https://github.com/npm/cli) from [`12.0.2` to `12.2.3`](https://app.renovatebot.com/package-diff?name=npm&from=12.0.2&to=12.2.3)
+- Updated [`tar`](https://github.com/isaacs/node-tar) from [`7.5.22` to `8.1.8`](https://app.renovatebot.com/package-diff?name=tar&from=7.5.22&to=8.1.8)
+- Updated [`undici`](https://github.com/nodejs/undici) from [`6.28.0` to `8.14.1`](https://app.renovatebot.com/package-diff?name=undici&from=6.28.0&to=8.14.1)
+- Released as a minor version: Node.js stays on 24.x; only packages vendored by the npm CLI change major.
+
+### Security
+
+- Replaced the `glob` bundled in the npm CLI with `13.0.7`, fixing CVE-2026-118773.
+- Waived CVE-2026-137196 and CVE-2026-144291 (`glob`, fixed in 14.0.6) and CVE-2026-118764 and CVE-2026-140006 (`minimatch`, fixed in 11.x): npm 12.2.3 declares `glob ^13.0.6` and `minimatch ^10.2.5`, so they stay until the bundled npm ships fixed versions.
+- Removed the waivers for CVE-2026-19534, CVE-2026-85024, CVE-2026-18540 (`undici`) and CVE-2026-104844 (`postcss-selector-parser`), which this image no longer contains.
+
 ## [1.2.3] - 2026-12-03
 
 ### Fixed
