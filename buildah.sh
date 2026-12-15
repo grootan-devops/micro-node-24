@@ -10,15 +10,16 @@ NPM_VERSION="12.2.3"
 YARN_VERSION="1.22.22"
 # renovate: datasource=npm depName=brace-expansion
 BRACE_EXPANSION_VERSION="5.1.4"
-# glob bundled in the npm CLI. npm 12.2.3 declares glob ^13.0.6, so it stays on 13.x;
-# no renovate annotation, which would propose majors npm does not support.
+# Packages vendored by the npm CLI are pinned to the major npm declares (npm 12.2.3:
+# glob ^13, tar ^7; undici 6 as shipped): a newer major breaks npm itself.
+# renovate: datasource=npm depName=glob extractVersion=^(?<version>13\.\d+\.\d+)$
 GLOB_VERSION="13.0.7"
 # renovate: datasource=npm depName=ip-address
 IP_ADDRESS_VERSION="10.7.7"
-# renovate: datasource=npm depName=tar
-TAR_VERSION="8.1.8"
-# renovate: datasource=npm depName=undici
-UNDICI_VERSION="8.14.1"
+# renovate: datasource=npm depName=tar extractVersion=^(?<version>7\.\d+\.\d+)$
+TAR_VERSION="7.5.24"
+# renovate: datasource=npm depName=undici extractVersion=^(?<version>6\.\d+\.\d+)$
+UNDICI_VERSION="6.29.1"
 NODE_BASE="/usr/local"
 NODE_HOME="/usr/local/node"
 NODE_PACKAGE_FILE_NAME="node_src.tar.gz"
