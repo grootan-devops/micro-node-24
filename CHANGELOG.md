@@ -7,6 +7,15 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-22
+
+### Changed
+
+- Updated [`brace-expansion`](https://github.com/juliangruber/brace-expansion) from [`5.1.4` to `5.1.6`](https://app.renovatebot.com/package-diff?name=brace-expansion&from=5.1.4&to=5.1.6)
+- Updated [`grootan-devops/micro-root`](https://github.com/grootan-devops/micro-root) from [`1.2.3` to `1.2.4`](https://github.com/grootan-devops/micro-root/releases/tag/1.2.4)
+- Updated [`ip-address`](https://github.com/beaugunderson/ip-address) from [`10.7.7` to `10.7.8`](https://app.renovatebot.com/package-diff?name=ip-address&from=10.7.7&to=10.7.8)
+- Updated [`undici`](https://github.com/nodejs/undici) from [`6.29.1` to `6.29.2`](https://app.renovatebot.com/package-diff?name=undici&from=6.29.1&to=6.29.2)
+
 ## [1.3.1] - 2026-12-15
 
 ### Fixed
