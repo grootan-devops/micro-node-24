@@ -20,11 +20,15 @@ IP_ADDRESS_VERSION="10.7.8"
 TAR_VERSION="7.5.24"
 # renovate: datasource=npm depName=undici extractVersion=^(?<version>6\.\d+\.\d+)$
 UNDICI_VERSION="6.29.2"
+# postcss-selector-parser is vendored by the npm CLI (via @npmcli/query, which declares ^7.0.0);
+# 7.1.6 has CVE-2026-144684, fixed in 7.1.8.
+# renovate: datasource=npm depName=postcss-selector-parser extractVersion=^(?<version>7\.\d+\.\d+)$
+POSTCSS_SELECTOR_PARSER_VERSION="7.1.8"
 NODE_BASE="/usr/local"
 NODE_HOME="/usr/local/node"
 NODE_PACKAGE_FILE_NAME="node_src.tar.gz"
 
-for variable in NODE_VERSION NPM_VERSION YARN_VERSION BRACE_EXPANSION_VERSION GLOB_VERSION IP_ADDRESS_VERSION TAR_VERSION UNDICI_VERSION NODE_BASE NODE_HOME; do
+for variable in NODE_VERSION NPM_VERSION YARN_VERSION BRACE_EXPANSION_VERSION GLOB_VERSION IP_ADDRESS_VERSION TAR_VERSION UNDICI_VERSION POSTCSS_SELECTOR_PARSER_VERSION NODE_BASE NODE_HOME; do
   buildah config --env "${variable}=${!variable}" "${BASE_CONTAINER}"
 done
 buildah config --env "NPM_VERSION=${NPM_VERSION}" "${BASE_CONTAINER}"
@@ -34,6 +38,7 @@ buildah config --env "GLOB_VERSION=${GLOB_VERSION}" "${BASE_CONTAINER}"
 buildah config --env "IP_ADDRESS_VERSION=${IP_ADDRESS_VERSION}" "${BASE_CONTAINER}"
 buildah config --env "TAR_VERSION=${TAR_VERSION}" "${BASE_CONTAINER}"
 buildah config --env "UNDICI_VERSION=${UNDICI_VERSION}" "${BASE_CONTAINER}"
+buildah config --env "POSTCSS_SELECTOR_PARSER_VERSION=${POSTCSS_SELECTOR_PARSER_VERSION}" "${BASE_CONTAINER}"
 
 mkdir -p "${CONTAINER_MOUNT}${NODE_BASE}"
 curl --fail --show-error --location --proto '=https' --tlsv1.2 --retry 3 --output "${NODE_PACKAGE_FILE_NAME}" "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz"
@@ -53,6 +58,7 @@ run_in_container_mount "
     brace-expansion@\${BRACE_EXPANSION_VERSION} \
     glob@\${GLOB_VERSION} \
     ip-address@\${IP_ADDRESS_VERSION} \
+    postcss-selector-parser@\${POSTCSS_SELECTOR_PARSER_VERSION} \
     tar@\${TAR_VERSION} \
     undici@\${UNDICI_VERSION}; do
     package_name=\${package_spec%@*}
