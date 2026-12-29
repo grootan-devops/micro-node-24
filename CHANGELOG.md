@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-29
+
+### Security
+
+- Replaced the `postcss-selector-parser` bundled in the npm CLI with `7.1.8`, fixing CVE-2026-144684 (quadratic-time parsing denial of service, fixed in 7.1.8). npm 12.2.3 vendors `7.1.6` through `@npmcli/query`, which declares `^7.0.0`, so the same major is kept.
+
 ## [1.3.2] - 2026-12-22
 
 ### Changed
